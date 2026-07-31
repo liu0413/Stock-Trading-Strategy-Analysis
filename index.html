@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="个人股票操作合理性评估系统">
+  <title>交易罗盘 · 操作评估</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="multi-select.css">
+  <link rel="stylesheet" href="habit-summary.css">
+  <link rel="stylesheet" href="operations.css">
+  <link rel="stylesheet" href="positions.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#dashboard" aria-label="交易罗盘首页">
+      <span class="brand-mark">衡</span>
+      <span><strong>交易罗盘</strong><small>决策质量评估系统</small></span>
+    </a>
+    <nav id="nav" aria-label="主导航">
+      <button class="active" data-view="dashboard">总览</button>
+      <button data-view="pretrade">事前预评</button>
+      <button data-view="review">每日复盘</button>
+      <button data-view="positions">我的仓位</button>
+      <button data-view="profile">问答与设置</button>
+      <button data-view="history">历史记录</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="view active" id="dashboard">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">DECISION BEFORE OUTCOME</p>
+          <h1>先衡量决策，<br>再接受结果。</h1>
+          <p class="hero-copy">把每次交易变成可记录、可解释、可改进的决策。评分不是收益承诺，而是你的纪律护栏。</p>
+          <div class="hero-actions">
+            <button class="primary" data-go="pretrade">开始一次事前预评</button>
+            <button class="secondary" data-go="review">记录今日复盘</button>
+          </div>
+        </div>
+        <div class="score-orbit" aria-label="最近评分">
+          <div class="orbit-ring"><span id="latest-score">--</span><small>最近评分</small></div>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <article><span>累计记录</span><strong id="metric-count">0</strong><small>次决策与复盘</small></article>
+        <article><span>平均过程分</span><strong id="metric-review">--</strong><small>不受短期盈亏干扰</small></article>
+        <article><span>风控违规</span><strong id="metric-risk">0</strong><small>次触发封顶规则</small></article>
+        <article><span>待完善资料</span><strong id="metric-profile">5</strong><small>项个人参数</small></article>
+      </div>
+
+      <div class="two-col section-gap">
+        <article class="panel">
+          <div class="panel-head"><div><p class="eyebrow">WORKFLOW</p><h2>今日行动</h2></div></div>
+          <div class="action-list">
+            <button data-go="pretrade"><span class="num">01</span><span><b>下单前检查</b><small>计算风险收益、组合适配与纪律分</small></span><i>→</i></button>
+            <button data-go="review"><span class="num">02</span><span><b>收盘后复盘</b><small>记录计划执行、情绪与改进动作</small></span><i>→</i></button>
+            <button data-go="profile"><span class="num">03</span><span><b>完善个人画像</b><small>让评分逐渐贴合你的策略与边界</small></span><i>→</i></button>
+          </div>
+        </article>
+        <article class="panel principle">
+          <p class="eyebrow">CORE PRINCIPLE</p><h2>好决策 ≠ 必然盈利</h2>
+          <p>一次遵守计划、控制风险的亏损，可能仍是好决策；一次冲动重仓带来的盈利，也可能只是幸运。</p>
+          <blockquote>系统评价你能控制的部分。</blockquote>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="pretrade">
+      <div class="page-title"><div><p class="eyebrow">BEFORE THE TRADE</p><h1>事前操作预评</h1><p>只使用此刻已知信息。带 * 的项目会影响风控封顶。</p></div><span class="step-badge">预计 3 分钟</span></div>
+      <form id="pretrade-form" class="form-layout">
+        <div class="form-main">
+          <fieldset class="panel"><legend>01 · 操作信息</legend>
+            <div class="grid-3">
+              <label>股票代码 / 名称<input name="symbol" required placeholder="例如 600519"></label>
+              <label>操作方向<select name="action"><option>买入</option><option>加仓</option><option>减仓</option><option>清仓</option><option>做空</option></select></label>
+              <label>策略类型<select name="strategy"><option>趋势突破</option><option>回调买入</option><option>价值/基本面</option><option>事件驱动</option><option>日内交易</option><option>其他</option></select></label>
+              <label>拟入场价 *<input name="entry" type="number" min="0" step="0.0001" required></label>
+              <label>止损价 *<input name="stop" type="number" min="0" step="0.0001" required></label>
+              <label>目标价 *<input name="target" type="number" min="0" step="0.0001" required></label>
+              <label>拟投入金额<input name="amount" type="number" min="0" step="1" required></label>
+              <label>账户净值 *<input name="equity" type="number" min="1" step="1" required></label>
+              <label>预计持有周期<select name="holding"><option>日内</option><option>2–5 个交易日</option><option>1–4 周</option><option>1–6 个月</option><option>6 个月以上</option></select></label>
+            </div>
+          </fieldset>
+          <fieldset class="panel"><legend>02 · 决策质量</legend>
+            <label>交易逻辑<textarea name="thesis" required placeholder="为什么现在操作？什么证据支持？什么情况证明判断错误？"></textarea></label>
+            <div class="rating-grid">
+              <label>逻辑清晰且可证伪 <input name="logic" type="range" min="1" max="5" value="3"><output>3</output></label>
+              <label>市场与行业环境配合 <input name="market" type="range" min="1" max="5" value="3"><output>3</output></label>
+              <label>标的量价/基本面质量 <input name="asset" type="range" min="1" max="5" value="3"><output>3</output></label>
+              <label>与现有组合相互适配 <input name="portfolio" type="range" min="1" max="5" value="3"><output>3</output></label>
+            </div>
+          </fieldset>
+          <fieldset class="panel"><legend>03 · 纪律检查</legend>
+            <div class="check-grid">
+              <label><input type="checkbox" name="planned"> 属于预先制定的交易计划</label>
+              <label><input type="checkbox" name="eventChecked"> 已检查财报/公告/宏观事件</label>
+              <label><input type="checkbox" name="notFomo"> 当前没有 FOMO 或报复交易冲动</label>
+              <label><input type="checkbox" name="concentrationOk"> 操作后仓位与行业集中度合规</label>
+            </div>
+            <label>补充说明<textarea name="notes" placeholder="事件风险、已有持仓、替代方案等"></textarea></label>
+          </fieldset>
+        </div>
+        <aside class="submit-card panel"><p class="eyebrow">READY?</p><h2>让规则替你踩一次刹车</h2><p>提交后会得到维度评分、风控封顶原因，以及可以立刻执行的改进建议。</p><button class="primary full" type="submit">生成预评分</button><small>记录仅保存在当前浏览器，除非你主动导出。</small></aside>
+      </form>
+      <div id="pretrade-result" class="result hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="view" id="review">
+      <div class="page-title"><div><p class="eyebrow">AFTER THE CLOSE</p><h1>每日操作复盘</h1><p>评价过程，不用当天盈亏为违规操作开脱。</p></div></div>
+      <form id="review-form" class="form-layout">
+        <div class="form-main">
+          <fieldset class="panel"><legend>01 · 今日概况</legend><div class="grid-3">
+            <label>日期<input name="date" type="date" required></label>
+            <label>当日盈亏（元）<input name="pnl" type="number" step="0.01" value="0"></label>
+            <label>当日操作次数<input name="trades" type="number" min="0" value="1" readonly></label>
+          </div><label>操作摘要<textarea name="summary" required placeholder="买卖了什么、核心理由和结果"></textarea></label></fieldset>
+          <fieldset class="panel operations-panel"><legend>02 · 操作明细</legend>
+            <div class="operations-head"><p>每次买入、卖出或加减仓都可以单独记录。</p><button id="add-operation" class="secondary" type="button">＋ 增加操作</button></div>
+            <div id="operation-list" class="operation-list"></div>
+          </fieldset>
+          <fieldset class="panel"><legend>03 · 过程自评</legend><div class="rating-grid">
+            <label>计划质量 <input name="plan" type="range" min="1" max="5" value="3"><output>3</output></label>
+            <label>执行纪律 <input name="execution" type="range" min="1" max="5" value="3"><output>3</output></label>
+            <label>风险控制 <input name="risk" type="range" min="1" max="5" value="3"><output>3</output></label>
+            <label>决策依据 <input name="evidence" type="range" min="1" max="5" value="3"><output>3</output></label>
+            <label>情绪稳定 <input name="emotion" type="range" min="1" max="5" value="3"><output>3</output></label>
+            <label>复盘完整 <input name="completeness" type="range" min="1" max="5" value="3"><output>3</output></label>
+          </div></fieldset>
+          <fieldset class="panel"><legend>04 · 偏差与改进</legend><div class="check-grid">
+            <label><input type="checkbox" name="unplanned"> 有计划外操作</label><label><input type="checkbox" name="movedStop"> 擅自移动或取消止损</label><label><input type="checkbox" name="overRisk"> 仓位或账户风险超限</label><label><input type="checkbox" name="revenge"> 存在 FOMO / 报复交易</label>
+          </div><label>明日唯一改进项<textarea name="improvement" required placeholder="写一个具体、可执行的动作"></textarea></label></fieldset>
+        </div>
+        <aside class="submit-card panel"><p class="eyebrow">PROCESS FIRST</p><h2>诚实比高分更有价值</h2><p>记录偏差不会让一笔交易失去意义，它会让下一次决策更可靠。</p><button class="primary full" type="submit">生成过程评分</button></aside>
+      </form>
+      <div id="review-result" class="result hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="view" id="positions">
+      <div class="page-title"><div><p class="eyebrow">PORTFOLIO</p><h1>我的仓位</h1><p>集中展示当前持仓、资金占用和浮动盈亏。</p></div><span class="step-badge">本地手工维护</span></div>
+      <div class="position-metrics">
+        <article><span>账户总资产</span><strong id="position-assets">¥0</strong><small>现金 + 持仓市值</small></article>
+        <article><span>持仓市值</span><strong id="position-market-value">¥0</strong><small id="position-ratio">总仓位 0%</small></article>
+        <article><span>浮动盈亏</span><strong id="position-pnl">¥0</strong><small id="position-pnl-rate">收益率 0%</small></article>
+        <article><span>持仓标的</span><strong id="position-count">0</strong><small>只</small></article>
+      </div>
+      <div class="position-layout section-gap">
+        <div class="position-main">
+          <article class="panel cash-panel"><div><p class="eyebrow">AVAILABLE CASH</p><h2>可用现金</h2></div><div class="cash-editor"><input id="portfolio-cash" type="number" min="0" step="1" placeholder="输入当前现金"><button id="save-cash" class="secondary" type="button">保存现金</button><span id="cash-saved"></span></div></article>
+          <article class="panel positions-table-panel"><div class="panel-head"><div><p class="eyebrow">HOLDINGS</p><h2>持仓明细</h2></div></div><div class="table-scroll"><table class="positions-table"><thead><tr><th>股票代码</th><th>股票名称</th><th>数量</th><th>成本价</th><th>现价</th><th>市值</th><th>浮动盈亏</th><th>账户占比</th><th></th></tr></thead><tbody id="positions-body"></tbody></table></div><div id="positions-empty" class="positions-empty">还没有持仓，请从右侧添加。</div></article>
+        </div>
+        <form id="position-form" class="panel position-form">
+          <p class="eyebrow">NEW POSITION</p><h2>添加持仓</h2>
+          <label>股票代码<input name="symbol" required placeholder="A 股如 600519，港股如 00700"><small>添加后自动识别股票名称。</small></label>
+          <div class="grid-2"><label>持有数量<input name="quantity" type="number" min="0.0001" step="0.0001" required></label><label>平均成本价<input name="avgCost" type="number" min="0" step="0.0001" required></label></div>
+          <label>当前价格<input name="currentPrice" type="number" min="0" step="0.0001" required></label>
+          <button class="primary full" type="submit">加入我的仓位</button><small>当前价格需要手工更新；后续接入行情后可自动刷新。</small>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="profile">
+      <div class="page-title"><div><p class="eyebrow">YOUR RULEBOOK</p><h1>问答与个人设置</h1><p>答案会保存在浏览器中，并用于后续评分。</p></div></div>
+      <form id="profile-form" class="panel profile-form">
+        <div class="grid-2">
+          <fieldset class="multi-field"><legend>交易市场（可多选）</legend><div class="multi-options">
+            <label><input type="checkbox" name="market" value="A 股"> A 股</label><label><input type="checkbox" name="market" value="港股"> 港股</label><label><input type="checkbox" name="market" value="美股"> 美股</label><label><input type="checkbox" name="market" value="其他"> 其他</label>
+          </div></fieldset>
+          <fieldset class="multi-field"><legend>交易风格（可多选）</legend><div class="multi-options">
+            <label><input type="checkbox" name="style" value="日内"> 日内</label><label><input type="checkbox" name="style" value="短线"> 短线</label><label><input type="checkbox" name="style" value="波段"> 波段</label><label><input type="checkbox" name="style" value="中长线"> 中长线</label>
+          </div></fieldset>
+          <label>账户级单笔风险绝对上限（%，可选）<input name="maxRisk" type="number" min="0.1" max="20" step="0.1" placeholder="暂不清楚可以留空"><small>留空时不触发此项封顶，系统会根据日常记录总结。</small></label>
+          <label>账户级单标的仓位绝对上限（%，可选）<input name="maxPosition" type="number" min="1" max="100" step="1" placeholder="暂不清楚可以留空"><small>这是账户层面的绝对上限，不是所有股票的建议仓位。</small></label>
+          <fieldset class="multi-field"><legend>使用设备（可多选）</legend><div class="multi-options">
+            <label><input type="checkbox" name="device" value="电脑"> 电脑</label><label><input type="checkbox" name="device" value="手机"> 手机</label><label><input type="checkbox" name="device" value="平板"> 平板</label>
+          </div></fieldset>
+          <label>是否使用杠杆/做空<select name="leverage"><option value="">请选择</option><option>否</option><option>是，偶尔</option><option>是，经常</option></select></label>
+        </div>
+        <label>你的常用策略和入场条件<textarea name="strategies" placeholder="例如：只做上升趋势中的放量突破……"></textarea></label>
+        <label>你最希望系统帮助纠正的问题<textarea name="weakness" placeholder="例如：追涨、止损不坚决、仓位过大……"></textarea></label>
+        <section id="risk-habit-summary" class="habit-summary" aria-live="polite"></section>
+        <div class="form-actions"><button class="primary" type="submit">保存个人设置</button><span id="profile-saved"></span></div>
+      </form>
+      <article class="panel data-panel"><div><h2>数据管理</h2><p>导出 JSON 可作为备份，或在另一台设备导入。</p></div><div><button id="export-data" class="secondary">导出全部数据</button><label class="secondary file-button">导入数据<input id="import-data" type="file" accept="application/json"></label><button id="clear-data" class="danger">清除本机数据</button></div></article>
+    </section>
+
+    <section class="view" id="history">
+      <div class="page-title"><div><p class="eyebrow">AUDIT TRAIL</p><h1>历史记录</h1><p>保留评分输入、算法版本和当时结论。</p></div></div>
+      <div class="history-tabs"><button class="active" data-filter="all">全部</button><button data-filter="pretrade">事前预评</button><button data-filter="review">每日复盘</button></div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer><span>交易罗盘 V1 · 本地数据模式</span><span>评分用于纪律检查，不构成投资建议</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>

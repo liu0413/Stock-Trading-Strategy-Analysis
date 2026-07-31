@@ -1,0 +1,41 @@
+.multi-field {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid var(--line);
+  background: #fffef9;
+}
+
+.multi-field legend {
+  padding: 0 6px;
+  color: #34413c;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.multi-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.multi-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.multi-options label:has(input:checked) {
+  border-color: var(--green);
+  background: #e9f0e8;
+  color: var(--green);
+}
+
+.multi-options input {
+  width: auto;
+  accent-color: var(--green);
+}

@@ -1,0 +1,21 @@
+.profile-form label small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.habit-summary {
+  margin-top: 22px;
+  padding: 20px;
+  border-left: 3px solid var(--green);
+  background: #e9eee7;
+}
+
+.habit-summary h3 {
+  margin: 0 0 6px;
+}
+
+.habit-summary p,
+.habit-summary small {
+  margin-bottom: 0;
+  color: var(--muted);
+}
